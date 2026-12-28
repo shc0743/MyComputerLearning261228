@@ -1,0 +1,6 @@
+﻿LIBRARY
+
+EXPORTS
+	LATCH8_Create
+	LATCH8
+	LATCH8_Free

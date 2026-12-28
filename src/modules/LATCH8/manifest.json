@@ -1,0 +1,31 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "LATCH8.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "LATCH",
+        "../../runtime/MemoryPrimitives"
+    ],
+    "libs": [
+        "liblatch.lib",
+        "libmemoryprimitives.lib"
+    ],
+    "outname": "liblatch8",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "liblatch8.h"
+            }
+        ],
+        "dependence": true
+    }
+}

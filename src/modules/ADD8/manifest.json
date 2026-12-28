@@ -1,0 +1,29 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "ADD8.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "FULLADD"
+    ],
+    "libs": [
+        "libfulladd.lib"
+    ],
+    "outname": "libadd8",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libadd8.h"
+            }
+        ],
+        "dependence": true
+    }
+}

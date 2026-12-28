@@ -1,6 +1,8 @@
 ﻿#include "module.h"
-#include <libnand.h>
+#include <liband.h>
+#include <libor.h>
+#include <libnot.h>
+
 bool XOR(bool _1, bool _2) {
-    bool _n = NAND(_1, _2);
-    return NAND(NAND(_1, _n), NAND(_2, _n));
+	return OR(AND(_1, NOT(_2)), AND(NOT(_1), _2));
 }

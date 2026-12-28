@@ -1,0 +1,6 @@
+﻿LIBRARY
+
+EXPORTS
+	LATCH_Create
+	LATCH
+	LATCH_Free

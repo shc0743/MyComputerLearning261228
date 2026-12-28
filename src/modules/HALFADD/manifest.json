@@ -1,0 +1,31 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "HALFADD.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "XOR",
+        "AND"
+    ],
+    "libs": [
+        "libxor.lib",
+        "liband.lib"
+    ],
+    "outname": "libhalfadd",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libhalfadd.h"
+            }
+        ],
+        "dependence": true
+    }
+}

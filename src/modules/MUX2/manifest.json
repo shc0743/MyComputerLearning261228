@@ -1,0 +1,33 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "MUX2.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "AND",
+        "OR",
+        "NOT"
+    ],
+    "libs": [
+        "liband.lib",
+        "libor.lib",
+        "libnot.lib"
+    ],
+    "outname": "libmux2",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libmux2.h"
+            }
+        ],
+        "dependence": true
+    }
+}

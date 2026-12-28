@@ -1,19 +1,33 @@
-﻿{
+{
     "$schema": "../../../system/manifest.json.schema",
     "type": "dll",
-    "file": ["XOR.cc"],
+    "file": [
+        "XOR.cc"
+    ],
     "definition": "Source.def",
     "need": [
-        "NAND"
+        "AND",
+        "OR",
+        "NOT"
     ],
     "libs": [
-        "libnand.lib"
+        "liband.lib",
+        "libor.lib",
+        "libnot.lib"
     ],
     "outname": "libxor",
     "install": {
-        "binaries": ["*.dll"],
-        "libraries": ["*.lib"],
-        "include": [{ "module.h": "libxor.h" }],
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libxor.h"
+            }
+        ],
         "dependence": true
     }
 }

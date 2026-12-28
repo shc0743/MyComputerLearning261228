@@ -1,0 +1,39 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "ALU8.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "ADD8",
+        "AND",
+        "OR",
+        "XOR",
+        "NOT",
+        "MUX2"
+    ],
+    "libs": [
+        "libadd8.lib",
+        "liband.lib",
+        "libor.lib",
+        "libxor.lib",
+        "libnot.lib",
+        "libmux2.lib"
+    ],
+    "outname": "libalu8",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libalu8.h"
+            }
+        ],
+        "dependence": true
+    }
+}

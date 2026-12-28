@@ -1,0 +1,33 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "LATCH.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "NAND",
+        "NOT",
+        "../../runtime/MemoryPrimitives"
+    ],
+    "libs": [
+        "libnand.lib",
+        "libnot.lib",
+        "libmemoryprimitives.lib"
+    ],
+    "outname": "liblatch",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "liblatch.h"
+            }
+        ],
+        "dependence": true
+    }
+}

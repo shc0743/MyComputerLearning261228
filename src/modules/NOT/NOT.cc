@@ -1,4 +1,6 @@
 ﻿#include "module.h"
+#include <libnand.h>
+
 bool NOT(bool _1) {
-    return not _1;
+	return NAND(_1, _1);
 }

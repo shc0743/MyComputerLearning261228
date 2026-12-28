@@ -1,0 +1,7 @@
+﻿LIBRARY
+
+EXPORTS
+    Computer_CreateInstance
+    Computer_GetMemory
+    Computer_DestroyInstance
+    

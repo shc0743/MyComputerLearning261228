@@ -1,0 +1,31 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "FULLADD.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "HALFADD",
+        "OR"
+    ],
+    "libs": [
+        "libhalfadd.lib",
+        "libor.lib"
+    ],
+    "outname": "libfulladd",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libfulladd.h"
+            }
+        ],
+        "dependence": true
+    }
+}

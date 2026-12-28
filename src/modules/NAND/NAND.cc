@@ -1,6 +1,5 @@
 ﻿#include "module.h"
-#include <liband.h>
-#include <libnot.h>
+// primitives
 bool NAND(bool _1, bool _2) {
-    return NOT(AND(_1, _2));
+	return not(_1 and _2);
 }

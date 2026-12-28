@@ -1,6 +1,6 @@
 ﻿#include "module.h"
-#include <liband.h>
-#include <libnot.h>
+#include <libnand.h>
+
 bool OR(bool _1, bool _2) {
-    return NOT(AND(NOT(_1), NOT(_2)));
+	return NAND(NAND(_1, _1), NAND(_2, _2));
 }

@@ -1,13 +1,29 @@
 {
     "$schema": "../../../system/manifest.json.schema",
     "type": "dll",
-    "file": ["AND.cc"],
+    "file": [
+        "AND.cc"
+    ],
     "definition": "Source.def",
+    "need": [
+        "NAND"
+    ],
+    "libs": [
+        "libnand.lib"
+    ],
     "outname": "liband",
     "install": {
-        "binaries": ["*.dll"],
-        "libraries": ["*.lib"],
-        "include": [{ "module.h": "liband.h" }],
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "liband.h"
+            }
+        ],
         "dependence": true
     }
 }

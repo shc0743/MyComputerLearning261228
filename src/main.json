@@ -1,10 +1,12 @@
-﻿{
+{
     "$schema": "../system/manifest.json.schema",
     "type": "exe",
     "file": "app/main.cc",
     "need": [
-        "XOR"
+        "runtime/Base",
+        "modules/ALU8"
     ],
+    "outname": "computer",
     "install": {
         "binaries": [
             "*.exe"

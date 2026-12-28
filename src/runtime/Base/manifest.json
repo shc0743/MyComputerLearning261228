@@ -1,0 +1,22 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "Base.cc"
+    ],
+    "definition": "Source.def",
+    "outname": "libbase",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            { "module.h": "libbase.h" },
+            { "BaseInternal.h": "libbaseinternal.h" }
+        ],
+        "dependence": true
+    }
+}

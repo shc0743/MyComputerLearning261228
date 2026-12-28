@@ -1,0 +1,23 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "main.cc"
+    ],
+    "definition": "Source.def",
+    "outname": "libmemoryprimitives",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libmemoryprimitives.h"
+            }
+        ],
+        "dependence": true
+    }
+}

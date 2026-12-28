@@ -1,0 +1,13 @@
+{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": ["AND.cc"],
+    "definition": "Source.def",
+    "outname": "liband",
+    "install": {
+        "binaries": ["*.dll"],
+        "libraries": ["*.lib"],
+        "include": [{ "module.h": "liband.h" }],
+        "dependence": true
+    }
+}

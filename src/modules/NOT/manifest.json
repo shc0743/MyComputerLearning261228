@@ -1,0 +1,13 @@
+{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": ["NOT.cc"],
+    "definition": "Source.def",
+    "outname": "libnot",
+    "install": {
+        "binaries": ["*.dll"],
+        "libraries": ["*.lib"],
+        "include": [{ "module.h": "libnot.h" }],
+        "dependence": true
+    }
+}

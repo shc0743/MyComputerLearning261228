@@ -1,0 +1,13 @@
+﻿{
+    "$schema": "../system/manifest.json.schema",
+    "type": "exe",
+    "file": "app/main.cc",
+    "need": [
+        "XOR"
+    ],
+    "install": {
+        "binaries": [
+            "*.exe"
+        ]
+    }
+}

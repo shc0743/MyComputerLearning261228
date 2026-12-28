@@ -1,0 +1,21 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": ["OR.cc"],
+    "definition": "Source.def",
+    "need": [
+        "AND",
+        "NOT"
+    ],
+    "libs": [
+        "liband.lib",
+        "libnot.lib"
+    ],
+    "outname": "libor",
+    "install": {
+        "binaries": ["*.dll"],
+        "libraries": ["*.lib"],
+        "include": [{ "module.h": "libor.h" }],
+        "dependence": true
+    }
+}

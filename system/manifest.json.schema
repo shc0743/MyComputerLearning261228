@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BuildTarget",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["exe", "dll", "lib"]
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["static", "dynamic"]
+    },
+    "subsystem": {
+      "type": "string"
+    },
+    "file": {
+      "anyOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      ]
+    },
+    "definition": { "type": "string" },
+    "outname": { "type": "string" },
+    "manifest": { "type": "string" },
+    "install": {
+      "type": "object",
+      "properties": {
+        "binaries": { "$ref": "#/$defs/InstallFileList" },
+        "libraries": { "$ref": "#/$defs/InstallFileList" },
+        "include": { "$ref": "#/$defs/InstallFileList" },
+        "dependence": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "need": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "libs": {
+      "anyOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      ]
+    }
+  },
+  "required": ["type", "file"],
+  "additionalProperties": false,
+  "$defs": {
+    "InstallFileList": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

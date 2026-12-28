@@ -1,0 +1,19 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": ["XOR.cc"],
+    "definition": "Source.def",
+    "need": [
+        "NAND"
+    ],
+    "libs": [
+        "libnand.lib"
+    ],
+    "outname": "libxor",
+    "install": {
+        "binaries": ["*.dll"],
+        "libraries": ["*.lib"],
+        "include": [{ "module.h": "libxor.h" }],
+        "dependence": true
+    }
+}

@@ -1,0 +1,29 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "Device.cc"
+    ],
+    "definition": "Source.def",
+    "outname": "libdevice",
+    "need": [
+        "Base",
+        "CPU"
+    ],
+    "libs": [
+        "libbase.lib",
+        "libcpu.lib"
+    ],
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            { "module.h": "libdevice.h" }
+        ],
+        "dependence": true
+    }
+}

@@ -2,10 +2,18 @@
     "$schema": "../../../system/manifest.json.schema",
     "type": "dll",
     "file": [
-        "Base.cc"
+        "CPU.cc"
     ],
     "definition": "Source.def",
-    "outname": "libbase",
+    "outname": "libcpu",
+    "need": [
+        "../../runtime/MemoryPrimitives",
+        "Bus"
+    ],
+    "libs": [
+        "libmemoryprimitives.lib",
+        "libbus.lib"
+    ],
     "install": {
         "binaries": [
             "*.dll"
@@ -14,8 +22,9 @@
             "*.lib"
         ],
         "include": [
-            { "module.h": "libbase.h" },
-            { "BaseInternal.h": "libbaseinternal.h" }
+            {
+                "module.h": "libcpu.h"
+            }
         ],
         "dependence": true
     }

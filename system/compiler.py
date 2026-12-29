@@ -142,6 +142,15 @@ def libs_of(m, base):
     return [resolve_lib(e, roots) for e in strlist(m.get("libs"))]
 
 
+def all_deps(m, base):
+    # every module reachable through `need`, dependencies before dependents,
+    # deduplicated -- `deps_of` only reports the direct ones
+    modules, seen, visiting = [], {}, []
+    for entry in strlist(m.get("need")):
+        collect(entry, base, base / "manifest.json", modules, seen, visiting)
+    return [(k, seen[k], load(seen[k] / "manifest.json")) for k in modules]
+
+
 def flags(m):
     f = list(CXXFLAGS)
     if m.get("runtime") == "dynamic":
@@ -161,7 +170,23 @@ def build(key, m, base, work, deps):
     files = files_of(m)
     outname = m.get("outname", modname(key))
     kind = m.get("type", "exe")
-    args = [*flags(m), f"/I{base}"] + [f"/I{outdir(k) / 'include'}" for k, _, _ in deps]
+    # every module this target needs, directly or not: a header that a module
+    # installs may include headers of that module's own dependencies
+    # (libbase.h includes libfileprimitives.h), so their include directories and
+    # their libraries have to reach the dependent target as well
+    alldeps = list(deps)
+    known = {k for k, _, _ in deps}
+    for d in all_deps(m, base):
+        if d[0] not in known:
+            known.add(d[0])
+            alldeps.append(d)
+
+    incdirs = []
+    for k, _, _ in alldeps:
+        i = outdir(k) / "include"
+        if i not in incdirs:
+            incdirs.append(i)
+    args = [*flags(m), f"/I{base}", *[f"/I{i}" for i in incdirs]]
 
     if kind == "dll":
         args += ["/LD", *[base / f for f in files]]
@@ -178,7 +203,7 @@ def build(key, m, base, work, deps):
         run(["lib", "/nologo", f"/OUT:{work / (outname + '.lib')}", *objs], work)
 
     else:
-        libs = [outdir(k) / (dm.get("outname", modname(k)) + ".lib") for k, _, dm in deps]
+        libs = [outdir(k) / (dm.get("outname", modname(k)) + ".lib") for k, _, dm in alldeps]
         libs += libs_of(m, base)
         sub = str(m.get("subsystem", "console")).upper()
         args += [*[base / f for f in files], *libs, f"/Fe:{work / (outname + '.exe')}"]

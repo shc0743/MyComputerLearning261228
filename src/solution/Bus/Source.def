@@ -1,0 +1,7 @@
+﻿LIBRARY
+
+EXPORTS
+    Bus_Create
+    Bus_Destroy
+    Bus_SetMemory
+    

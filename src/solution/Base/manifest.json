@@ -1,0 +1,33 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "Base.c",
+        "ReadOnlyMemory.c"
+    ],
+    "definition": "Source.def",
+    "outname": "libbase",
+    "need": [
+        "../../runtime/MemoryPrimitives",
+        "../../runtime/FilePrimitives",
+        "Bus"
+    ],
+    "libs": [
+        "libmemoryprimitives.lib",
+        "libfileprimitives.lib",
+        "libbus.lib"
+    ],
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            { "module.h": "libbase.h" },
+            { "BaseInternal.h": "libbaseinternal.h" }
+        ],
+        "dependence": true
+    }
+}

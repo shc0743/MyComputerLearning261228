@@ -1,0 +1,7 @@
+﻿LIBRARY
+
+EXPORTS
+    CPU_Create
+    CPU_Destroy
+    CPU_Step
+    

@@ -2,104 +2,128 @@
 #include <fstream>
 #include <cstdint>
 #include <cstdio>
+#include <string>
 #include <vector>
+#include <memory>
 #include <libbase.h>
-#include <libalu8.h>
-
-static void add64(int64_t* acc, int64_t value) {
-	bool opAdd[3] = { false, false, false };
-	bool a[8], b[8], y[8];
-	bool cin = false;
-	uint64_t x = (uint64_t)*acc, v = (uint64_t)value, out = 0;
-	for (int byte = 0; byte < 8; ++byte) {
-		for (int i = 0; i < 8; ++i) {
-			a[i] = ((x >> (byte * 8 + i)) & 1u) != 0u;
-			b[i] = ((v >> (byte * 8 + i)) & 1u) != 0u;
-		}
-		bool z = false, c = false;
-		ALU8(a, b, opAdd, cin, y, &z, &c);
-		for (int i = 0; i < 8; ++i) {
-			if (y[i]) out |= (uint64_t)1 << (byte * 8 + i);
-		}
-		cin = c;
-	}
-	*acc = (int64_t)out;
-}
+#include <libbus.h>
+#include <libdevice.h>
+#include <libfileprimitives.h>
+using namespace std::string_literals;
 
 int main(int argc, char** argv) {
-	if (argc > 1 && argv[1] == std::string("--help")) {
-		std::cout << "Usage: app <command_file> <memory_file>\n";
-		return 1;
+	do {
+		bool showHelp = argc > 1 && argv[1] == std::string("--help");
+		if (argc < 3 && !showHelp) {
+			std::cerr << "Fatal startup error: Invalid parameters\n";
+			showHelp = true;
+		}
+		if (showHelp) {
+			std::cout << "Usage: \n\tapp <memory_size_bytes> <disk_file>"
+				"\n\tapp create_disk <disk_file> <disk_size_bytes>"
+				"\n";
+			return 1;
+		}
+	} while (0);
+
+	if (argv[1] == "create_disk"s) {
+		if (argc < 4) {
+			std::cerr << "Fatal action error: Invalid parameters\n";
+			return 2;
+		}
+		uint64_t diskSize;
+		try {
+			diskSize = std::stoull(argv[3]);
+		}
+		catch (...) {
+			std::cerr << "Fatal action error: Invalid disk size\n";
+			return 2;
+		}
+		if (FCLOSE(FOPEN(argv[2], FO_O_RDONLY)) >= 0) {
+			std::cerr << "Fatal action error: The disk file already exists\n";
+			return 1;
+		}
+		auto fd = FOPEN(argv[2], FO_O_WRONLY | FO_O_CREAT | FO_O_TRUNC);
+		if (fd < 0) {
+			std::cerr << "Fatal action error: Cannot create file\n";
+			return 1;
+		}
+		constexpr size_t bufSize = 1048576;
+		uint64_t bufs = diskSize / bufSize, remaining = diskSize % bufSize;
+		auto buffer = std::make_unique<uint8_t[]>(bufSize);
+		memset(buffer.get(), 0, bufSize);
+		std::cout << "Writing blocks... " << std::flush;
+		bool writeOk = true;
+		for (uint64_t i = 0; i < bufs; ++i) {
+			if (FWRITE(fd, buffer.get(), bufSize) != (FILE_ssize_t)bufSize) { writeOk = false; break; }
+		}
+		if (writeOk && remaining != 0 && FWRITE(fd, buffer.get(), remaining) != (FILE_ssize_t)remaining) writeOk = false;
+		if (!writeOk) {
+			std::cerr << "\nFatal action error: Cannot write to disk file\n";
+			FCLOSE(fd);
+			FUNLINKAT(FO_AT_FDCWD, argv[2], 0);
+			return 1;
+		}
+		if (FFLUSH(fd) < 0) {
+			std::cerr << "\nFatal action error: Cannot flush disk file\n";
+			FCLOSE(fd);
+			FUNLINKAT(FO_AT_FDCWD, argv[2], 0);
+			return 1;
+		}
+		std::cout << diskSize << " written" << std::endl;
+		if (FCLOSE(fd) < 0) {
+			std::cerr << "Fatal action error: Cannot close disk file\n";
+			return 1;
+		}
+		std::cout << "Disk file created successfully\n";
+		return 0;
 	}
 
-	void* hComputer = Computer_CreateInstance(ComputerConfiguration{
-		.InstalledMemorySize = 268435456,
+	uint64_t memorySize;
+	try {
+		memorySize = std::stoull(argv[1]);
+	}
+	catch (...) {
+		std::cerr << "Fatal startup error: Invalid memory size\n";
+		return 2;
+	}
+
+	// --------
+
+	int value = -1;
+	void* hComputer = NULL;
+	void* hBus = NULL;
+
+	hComputer = Computer_CreateInstance(ComputerConfiguration{
+		.InstalledMemorySize = memorySize,
+		.HarddiskFile = {
+			argv[2],
+		},
 	});
 	if (!hComputer) {
-		fputs("Fatal Error: Cannot create computer instance", stderr);
-		return -1;
+		std::cerr << "Fatal Error: Cannot create computer instance\n";
+		goto end;
 	}
 
-	{
-		std::vector<int64_t> dataMemory, commandMemory; int64_t retCode = 0;
-		if (argc < 3) {
-			puts("Calculator: Input a bunch of numbers and I will add them");
-			std::vector<int64_t> numbers;
-			int64_t x = 0;
-			while (std::cin >> x) numbers.push_back(x);
-			for (auto& i : numbers) {
-				dataMemory.push_back(i); commandMemory.push_back(1);
-			}
-			dataMemory.push_back(0); commandMemory.push_back(2);
-		}
-		else {
-			std::ifstream fp; int64_t buffer = 0;
-			fp.open(argv[1], std::ios::in | std::ios::binary);
-			if (!fp) {
-				std::cerr << "Fatal runtime error: Cannot load command file\n";
-				goto end_all;
-			}
-			while (fp.read((char*)&buffer, 8)) {
-				commandMemory.push_back(buffer);
-			}
-			fp.close();
-			fp.open(argv[2], std::ios::in | std::ios::binary);
-			if (!fp) {
-				std::cerr << "Fatal runtime error: Cannot load memory file\n";
-				goto end_all;
-			}
-			while (fp.read((char*)&buffer, 8)) {
-				dataMemory.push_back(buffer);
-			}
-			fp.close();
-		}
-
-		{
-			int64_t s = 0;
-			for (size_t i = 0, l = (std::min)(commandMemory.size(), dataMemory.size()); i < l; ++i) {
-				auto command = commandMemory[i];
-				auto data = dataMemory[i];
-				switch (command) {
-				case 1:
-					add64(&s, data);
-					break;
-				case 2:
-					retCode = data;
-					goto end_program;
-				default:
-					std::cerr << "Fatal software exception: Illegal instruction: Invalid command " << data << "\n";
-					goto end_all;
-				}
-			}
-		end_program:
-			std::cout << "Program ended with exit code " << retCode <<
-				"\nThe numbers sum is " << s << "\n";
-		}
-	end_all:
-		std::cout << "Press Enter to continue... ";
-		getchar();
+	hBus = Bus_Create();
+	if (!hBus) {
+		std::cerr << "Fatal Error: Cannot create bus\n";
+		goto end;
 	}
 
-	Computer_DestroyInstance(hComputer);
-	return 0;
+	if (!Bus_SetMemory(hBus, Computer_GetMemory(hComputer), Computer_GetMemorySize(hComputer))) {
+		std::cerr << "Fatal Error: Cannot set bus memory\n";
+		goto end;
+	}
+
+	value = Device_Run(hComputer, hBus);
+
+	end:
+	if (hBus && !Bus_Destroy(hBus)) {
+		std::cerr << "Error: Cannot destroy bus\n";
+	}
+	if (hComputer && !Computer_DestroyInstance(hComputer)) {
+		std::cerr << "Error: Cannot destroy computer instance\n";
+	}
+	return value;
 }

@@ -1,0 +1,19 @@
+﻿LIBRARY
+
+EXPORTS
+    FOPEN
+    FREAD
+    FWRITE
+    FSEEK
+    FTELL
+    FCLOSE
+    FUNLINKAT
+    FFLUSH
+    MKDIR
+    RMDIR
+    OPENDIR
+    READDIR
+    CLOSEDIR
+    FMOVE
+    FCOPY
+    

@@ -2,6 +2,8 @@
 
 EXPORTS
     Computer_CreateInstance
-    Computer_GetMemory
     Computer_DestroyInstance
+    Computer_GetMemory
+    Computer_GetMemorySize
+    Computer_GetDisk
     

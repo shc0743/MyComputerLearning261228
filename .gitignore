@@ -55,4 +55,5 @@ CopilotIndices
 *.dll
 /.vs
 /conversation
+testdisk
 

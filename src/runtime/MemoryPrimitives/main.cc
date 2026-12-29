@@ -24,6 +24,7 @@ void* MALLOC(size_t size) {
 }
 
 void* CALLOC(size_t count, size_t size) {
+	if (count != 0 && size > SIZE_MAX / count) return NULL;
 	return HeapAlloc(hHeap, HEAP_ZERO_MEMORY, (SIZE_T)((unsigned long long)count * size));
 }
 

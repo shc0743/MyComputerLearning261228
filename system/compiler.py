@@ -239,12 +239,13 @@ def install(m, base, work, root, depdir=None):
 def main():
     out.mkdir(exist_ok=True)
     dist.mkdir(exist_ok=True)
-    appmanifest = src / "main.json"
+    appmanifest = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else (src / "main.json").resolve()
+    appdir = appmanifest.parent
     app = load(appmanifest)
 
     modules, seen, visiting = [], {}, []
     for entry in strlist(app.get("need")):
-        collect(entry, src, appmanifest, modules, seen, visiting)
+        collect(entry, appdir, appmanifest, modules, seen, visiting)
 
     for key in modules:
         mdir = seen[key]
@@ -255,8 +256,8 @@ def main():
         install(m, mdir, work, work, dep)
 
     work = out / "app"
-    build("app", app, src, work, deps_of(app, src, appmanifest))
-    install(app, src, work, dist)
+    build("app", app, appdir, work, deps_of(app, appdir, appmanifest))
+    install(app, appdir, work, dist)
 
 
 if __name__ == "__main__":

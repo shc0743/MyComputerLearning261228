@@ -1,4 +1,7 @@
 ﻿#include "module.h"
+
+#ifdef _WIN32
+
 #include <Windows.h>
 
 static HANDLE hHeap;
@@ -31,3 +34,21 @@ void* CALLOC(size_t count, size_t size) {
 void FREE(void* memory) {
 	HeapFree(hHeap, 0, memory);
 }
+
+#else
+
+#include <malloc.h>
+
+void* MALLOC(size_t size) {
+	return malloc(size);
+}
+
+void* CALLOC(size_t count, size_t size) {
+	return calloc(count, size);
+}
+
+void FREE(void* memory) {
+	free(memory);
+}
+
+#endif

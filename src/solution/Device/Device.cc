@@ -17,6 +17,7 @@ int32_t Device_Run(void* hComputer, void* hBus) {
 	}
 	// Stub!
 	getchar();
+	returnValue = 0;
 end:
 	if (hCpu) CPU_Destroy(hCpu);
 	return returnValue;

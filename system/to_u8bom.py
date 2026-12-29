@@ -55,7 +55,7 @@ def convert_to_utf8_with_bom(filepath):
 def process_files():
     for root, dirs, files in os.walk('.'):
         for file in files:
-            if file.endswith(('.cpp', '.hpp', '.cc')):
+            if file.endswith(('.cpp', '.hpp', '.cc', '.c', '.h')):
                 filepath = os.path.join(root, file)
                 if is_utf8_without_bom(filepath):
                     if convert_to_utf8_with_bom(filepath):

@@ -1,0 +1,6 @@
+﻿LIBRARY
+
+EXPORTS
+	DFF8_Create
+	DFF8
+	DFF8_Free

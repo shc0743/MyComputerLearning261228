@@ -8,11 +8,13 @@
     "outname": "libdevice",
     "need": [
         "Base",
-        "CPU"
+        "CPU",
+        "Bus"
     ],
     "libs": [
         "libbase.lib",
-        "libcpu.lib"
+        "libcpu.lib",
+        "libbus.lib"
     ],
     "install": {
         "binaries": [
@@ -22,7 +24,9 @@
             "*.lib"
         ],
         "include": [
-            { "module.h": "libdevice.h" }
+            {
+                "module.h": "libdevice.h"
+            }
         ],
         "dependence": true
     }

@@ -1,26 +1,25 @@
 ﻿#include <iostream>
-#include <fstream>
 #include <cstdint>
-#include <cstdio>
 #include <string>
-#include <vector>
 #include <memory>
 #include <libbase.h>
 #include <libbus.h>
 #include <libdevice.h>
 #include <libfileprimitives.h>
+#include "diskpart.h"
 using namespace std::string_literals;
 
 int main(int argc, char** argv) {
 	do {
-		bool showHelp = argc > 1 && argv[1] == std::string("--help");
+		bool showHelp = argc > 1 && argv[1] == "--help"s;
 		if (argc < 3 && !showHelp) {
 			std::cerr << "Fatal startup error: Invalid parameters\n";
 			showHelp = true;
 		}
 		if (showHelp) {
-			std::cout << "Usage: \n\tapp <memory_size_bytes> <disk_file>"
+			std::cout << "Usage: \n\tapp <memory_size_bytes> <disk_file> [<hard|compact|floppy>=<another_disk_file>]"
 				"\n\tapp create_disk <disk_file> <disk_size_bytes>"
+				"\n\tapp diskpart <disk_file>"
 				"\n";
 			return 1;
 		}
@@ -77,6 +76,14 @@ int main(int argc, char** argv) {
 		}
 		std::cout << "Disk file created successfully\n";
 		return 0;
+	}
+
+	if (argv[1] == "diskpart"s) {
+		if (argc < 3) {
+			std::cerr << "Fatal action error: Invalid parameters\n";
+			return 2;
+		}
+		return DiskPart_Run(argv[2], argc - 3, argv + 3);
 	}
 
 	uint64_t memorySize;

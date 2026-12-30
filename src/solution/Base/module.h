@@ -21,6 +21,8 @@ uint8_t* Computer_GetMemory(void* hComputer);
 uint64_t Computer_GetMemorySize(void* hComputer);
 FILE_fd_t Computer_GetDisk(void* hComputer, uint64_t nDiskIndex);
 
+uint64_t Computer_GetFirmware(void* _Out_opt__pFirmware, uint64_t cbBuffer);
+
 #ifdef __cplusplus
 }
 #endif // __cplusplus

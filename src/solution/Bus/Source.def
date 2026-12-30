@@ -4,4 +4,10 @@ EXPORTS
     Bus_Create
     Bus_Destroy
     Bus_SetMemory
+    Bus_AddMmio
+    Bus_AddIo
+    Bus_Read8
+    Bus_Write8
+    Bus_Read8Io
+    Bus_Write8Io
     

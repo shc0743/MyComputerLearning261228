@@ -3,5 +3,6 @@
 EXPORTS
     CPU_Create
     CPU_Destroy
+    CPU_Reset
     CPU_Step
     

@@ -1,0 +1,6 @@
+﻿LIBRARY
+
+EXPORTS
+	REG16_Create
+	REG16
+	REG16_Free

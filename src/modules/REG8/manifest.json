@@ -1,0 +1,33 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "REG8.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "DFF8",
+        "MUX2",
+        "../../runtime/MemoryPrimitives"
+    ],
+    "libs": [
+        "libdff8.lib",
+        "libmux2.lib",
+        "libmemoryprimitives.lib"
+    ],
+    "outname": "libreg8",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libreg8.h"
+            }
+        ],
+        "dependence": true
+    }
+}

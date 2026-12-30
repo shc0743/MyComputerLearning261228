@@ -11,6 +11,7 @@ typedef struct {
 } CPU_Configuration;
 void* CPU_Create(CPU_Configuration config, void* bus);
 bool CPU_Destroy(void* hCpu);
+bool CPU_Reset(void* hCpu);
 bool CPU_Step(void* hCpu);
 
 #ifdef __cplusplus

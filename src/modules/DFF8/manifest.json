@@ -1,0 +1,33 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "DFF8.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "LATCH8",
+        "NOT",
+        "../../runtime/MemoryPrimitives"
+    ],
+    "libs": [
+        "liblatch8.lib",
+        "libnot.lib",
+        "libmemoryprimitives.lib"
+    ],
+    "outname": "libdff8",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libdff8.h"
+            }
+        ],
+        "dependence": true
+    }
+}

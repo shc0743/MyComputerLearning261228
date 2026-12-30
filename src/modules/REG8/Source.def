@@ -1,0 +1,6 @@
+﻿LIBRARY
+
+EXPORTS
+	REG8_Create
+	REG8
+	REG8_Free

@@ -1,7 +1,10 @@
 ﻿{
     "$schema": "../system/manifest.json.schema",
     "type": "exe",
-    "file": "app/main.cc",
+    "file": [
+        "app/main.cc",
+        "app/diskpart.cc"
+    ],
     "need": [
         "runtime/FilePrimitives",
         "solution/Bus",

@@ -1,0 +1,31 @@
+﻿{
+    "$schema": "../../../system/manifest.json.schema",
+    "type": "dll",
+    "file": [
+        "REG16.cc"
+    ],
+    "definition": "Source.def",
+    "need": [
+        "REG8",
+        "../../runtime/MemoryPrimitives"
+    ],
+    "libs": [
+        "libreg8.lib",
+        "libmemoryprimitives.lib"
+    ],
+    "outname": "libreg16",
+    "install": {
+        "binaries": [
+            "*.dll"
+        ],
+        "libraries": [
+            "*.lib"
+        ],
+        "include": [
+            {
+                "module.h": "libreg16.h"
+            }
+        ],
+        "dependence": true
+    }
+}

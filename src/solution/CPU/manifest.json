@@ -8,11 +8,15 @@
     "outname": "libcpu",
     "need": [
         "../../runtime/MemoryPrimitives",
-        "Bus"
+        "Bus",
+        "../../modules/REG16",
+        "../../modules/ALU8"
     ],
     "libs": [
         "libmemoryprimitives.lib",
-        "libbus.lib"
+        "libbus.lib",
+        "libreg16.lib",
+        "libalu8.lib"
     ],
     "install": {
         "binaries": [

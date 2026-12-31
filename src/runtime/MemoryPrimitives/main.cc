@@ -12,7 +12,6 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 	switch (ul_reason_for_call) {
 	case DLL_PROCESS_ATTACH:
 		hHeap = HeapCreate(0, 0, 0);
-		if (!hHeap) RaiseFailFastException(0, 0, 1);
 		break;
 	case DLL_PROCESS_DETACH:
 		if (hHeap) HeapDestroy(hHeap);
@@ -23,16 +22,18 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 }
 
 void* MALLOC(size_t size) {
+	if (!hHeap) return NULL;
 	return HeapAlloc(hHeap, 0, (SIZE_T)size);
 }
 
 void* CALLOC(size_t count, size_t size) {
+	if (!hHeap) return NULL;
 	if (count != 0 && size > SIZE_MAX / count) return NULL;
 	return HeapAlloc(hHeap, HEAP_ZERO_MEMORY, (SIZE_T)((unsigned long long)count * size));
 }
 
 void FREE(void* memory) {
-	HeapFree(hHeap, 0, memory);
+	if (hHeap) HeapFree(hHeap, 0, memory);
 }
 
 #else
